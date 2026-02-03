@@ -1,0 +1,3011 @@
+/* ============================================================
+   STYLE.CSS - ARQUITETURA VISUAL (UX REFACTORED)
+   Versão: 2.0 (Greenfield)
+   Base Lógica: app.js (Hero Unificado + Verticalidade)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. DESIGN TOKENS & RESET
+   ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700&family=Playfair+Display:wght@400;600;700;800&display=swap');
+
+:root {
+    /* 🎨 PALETA SEMÂNTICA (Vibração 1-9) */
+    /* Cores ajustadas para psicologia das cores da numerologia */
+    --c-day-1: #D32F2F; /* Ação/Fogo */
+    --c-day-2: #1565C0; /* Intuição/Água */
+    --c-day-3: #F9A825; /* Expressão/Sol */
+    --c-day-4: #2E7D32; /* Estabilidade/Terra */
+    --c-day-5: #00838F; /* Mudança/Vento */
+    --c-day-6: #6A1B9A; /* Harmonia/Lar */
+    --c-day-7: #4527A0; /* Espiritualidade/Mistério */
+    --c-day-8: #AD1457; /* Poder/Conquista */
+    --c-day-9: #EF6C00; /* Humanitarismo/Doação */
+
+    /* Sistema & Neutros */
+    --bg-body: #F1F5F9;
+    --bg-card: #FFFFFF;
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+    --text-light: #94A3B8;
+    --border-subtle: #E2E8F0;
+    
+    /* Métricas */
+    --radius-hero: 0 0 32px 32px;
+    --radius-card: 20px;
+    --radius-pill: 50px;
+    --space-container: 24px;
+    
+    /* Tipografia */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Lato', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding-bottom: 100px; /* Espaço seguro para o menu fixo */
+}
+
+/* Títulos sempre Serifados para Autoridade */
+h1, h2, h3, h4, .hero-number-display { font-family: var(--font-serif); }
+
+/* ------------------------------------------------------------
+   2. HERO UNIFICADO (A Lei da Fonte Única)
+   ------------------------------------------------------------ */
+.hero-unified {
+    width: 100%;
+    /* Preenchimento superior extra para Safe Area do iPhone + Espaço visual */
+    padding: 60px var(--space-container) 40px; 
+    border-radius: var(--radius-hero);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 15px 40px -10px rgba(0,0,0,0.2);
+    transition: background 0.4s ease;
+    overflow: hidden;
+    
+    /* ADICIONE SUA COR ÚNICA AQUI (Exemplo: Roxo Premium) */
+    background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%) !important;
+}
+
+
+
+/* Layout Interno do Hero */
+.hero-top-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.hero-main-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-number-display {
+    font-size: 5.5rem; /* O Dado Soberano */
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -2px;
+}
+
+.hero-text-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hero-label-internal {
+    font-size: 0.67rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+.hero-message {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.hero-action-icon {
+    font-size: 1.8rem;
+    opacity: 0.6;
+}
+
+/* Header Secundário (para páginas internas) */
+.hero-header {
+    padding: 60px var(--space-container) 80px; /* Espaço extra embaixo p/ sheet subir */
+    border-radius: 0 0 0 0; /* Reto embaixo */
+    color: white;
+    text-align: center;
+    position: relative;
+}
+.hero-header.theme-orange { background: var(--c-day-9); }
+.hero-header.theme-blue { background: var(--c-day-2); }
+.hero-header.theme-green { background: var(--c-day-4); }
+.hero-header.theme-purple { background: var(--c-day-7); }
+.hero-header.theme-house-result { background: var(--c-day-6); }
+.hero-header.theme-alert { background: var(--c-day-1); }
+
+.hero-header .btn-back-white {
+    position: absolute;
+    top: 24px; left: 20px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(4px);
+}
+
+.hero-title { font-size: 2rem; margin-bottom: 8px; }
+.hero-subtitle { opacity: 0.9; font-size: 1rem; font-weight: 400; max-width: 80%; margin: 0 auto; }
+.hero-number-tool, .hero-number-xl { font-size: 3rem; font-weight: 800; margin: 15px 0; font-family: var(--font-serif); }
+
+/* ------------------------------------------------------------
+   3. NAVEGAÇÃO SUPERIOR (TABS)
+   ------------------------------------------------------------ */
+.tabs-nav-container {
+    padding: 24px 0 16px 24px; /* Padding left para o scroll começar alinhado */
+    background: transparent;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.tabs-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-right: 24px;
+    scrollbar-width: none; /* Firefox */
+}
+.tabs-scroll::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+.tab-pill {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.tab-pill.active {
+    background: var(--text-primary);
+    color: #FFFFFF;
+    border-color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.25);
+    transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------
+   4. ESTRUTURA DE LISTAS (Lei da Verticalidade)
+   ------------------------------------------------------------ */
+.section-block, .grid-content-area {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+.timeline-container, .portal-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    padding: 0 24px;
+}
+
+/* Linha do tempo visual */
+.timeline-line {
+    position: absolute;
+    left: 49px; /* Ajuste fino para alinhar ao centro do ícone */
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: var(--border-subtle);
+    z-index: 0;
+}
+
+.timeline-fill {
+    width: 100%;
+    background: var(--c-day-4);
+    height: 0%; /* JS preenche isso */
+    transition: height 1s ease;
+}
+
+/* O Card Genérico de Lista */
+.timeline-step, 
+.portal-card-vertical, 
+.boutique-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    border: 2px solid transparent; /* Reserva espaço para borda ativa */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 1; /* Fica acima da linha */
+}
+
+.timeline-step:active, .portal-card-vertical:active, .boutique-card:active {
+    transform: scale(0.98);
+}
+
+/* --- ESTADOS TEMPORAIS (Lei da Localização) --- */
+
+/* 🟢 PRESENTE (ATUAL) */
+.card-status-current, .portal-active {
+    border-color: var(--c-day-4); /* Verde ou cor do tema */
+    box-shadow: 0 12px 24px rgba(46, 125, 50, 0.15);
+    background: #FFFFFF;
+}
+
+/* Tag "VOCÊ ESTÁ AQUI" */
+.tag-current {
+    position: absolute;
+    top: -12px;
+    right: 16px;
+    background: var(--c-day-4);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* ⚪ PASSADO (Reduzido) */
+.card-status-past, .opacity-reduced {
+    opacity: 0.6;
+    filter: grayscale(100%);
+    background: #F8FAFC; /* Cinza claro */
+}
+
+/* --- ICONOGRAFIA --- */
+.cycle-icon-box, .portal-icon-side {
+    min-width: 52px;
+    height: 52px;
+    background: #F1F5F9;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--text-light);
+}
+
+.card-status-current .cycle-icon-box, 
+.portal-active .portal-icon-side {
+    background: #E8F5E9;
+    color: var(--c-day-4);
+}
+
+/* Tipografia Interna dos Cards (Lei da Hierarquia) */
+.step-info, .portal-body, .challenge-content {
+    flex: 1;
+}
+
+.label-tiny, .portal-num, .card-label-small {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.cycle-years, .portal-range, .card-subtitle-date {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    display: block;
+    margin-top: 2px;
+}
+
+.card-title-primary {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.portal-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.nav-arrow {
+    color: var(--border-subtle);
+    font-size: 1.2rem;
+}
+
+/* ------------------------------------------------------------
+   5. GRID DE FERRAMENTAS & PREVISÕES
+   ------------------------------------------------------------ */
+.grid-cards-premium {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Colunas Fixas */
+    gap: 16px;
+    padding: 0 24px 40px;
+}
+
+.card-premium {
+    background: var(--bg-card);
+    border-radius: var(--radius-card);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.card-premium:active { transform: scale(0.97); }
+
+/* Cor específica para os ícones base se não tiver classe inline */
+.card-premium i { 
+    font-size: 2.2rem; 
+    margin-bottom: 16px; 
+    color: var(--c-day-2);
+}
+
+.card-premium h3, .card-premium h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.card-premium p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+
+
+
+
+.badge-tag {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+.badge-new { background: #FCE4EC; color: #E91E63; }
+.badge-exclusive { background: #F3E5F5; color: #7B1FA2; }
+
+.banner-icon { font-size: 2rem; }
+.theme-love .banner-icon { color: #E91E63; }
+.theme-house .banner-icon { color: #7B1FA2; }
+
+.banner-content h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.banner-content p { font-size: 0.85rem; color: var(--text-secondary); }
+
+.special-section-title {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+}
+
+/* ------------------------------------------------------------
+   6. LÂMINA DE LEITURA (SHEET)
+   ------------------------------------------------------------ */
+.content-sheet-white {
+    /* Container base do conteúdo principal */
+    min-height: 60vh;
+}
+
+.reading-sheet {
+    background: #FFFFFF;
+    border-radius: 32px 32px 0 0;
+    margin-top: -40px; /* Sobe por cima do header */
+    padding: 40px 24px 100px;
+    position: relative;
+    z-index: 5;
+    min-height: 80vh;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+}
+
+/* Boxes de Conteúdo */
+.content-section {
+    margin-bottom: 32px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-header .icon-box {
+    width: 40px; height: 40px;
+    background: var(--bg-body);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+.section-title { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+
+.text-body {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    text-align: left;
+}
+
+.text-body p { margin-bottom: 16px; }
+
+/* Box Didático */
+.didactic-box {
+    background: #F8FAFC;
+    border-left: 4px solid var(--c-day-5);
+    padding: 24px;
+    border-radius: 0 16px 16px 0;
+    margin-bottom: 32px;
+}
+.didactic-box p { font-size: 0.95rem; color: var(--text-primary); line-height: 1.6; font-style: italic; margin: 0; }
+
+.theme-orange .didactic-box { border-color: var(--c-day-9); background: #FFF3E0; }
+.theme-blue .didactic-box { border-color: var(--c-day-2); background: #E3F2FD; }
+.theme-green .didactic-box { border-color: var(--c-day-4); background: #E8F5E9; }
+
+.duration-badge-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-body);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+}
+
+/* ------------------------------------------------------------
+   7. MENU INFERIOR FIXO
+   ------------------------------------------------------------ */
+.app-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 12px 0 28px; /* Mais espaço embaixo p/ iPhones */
+    z-index: 100;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.03);
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-light);
+    font-size: 0.7rem;
+    font-weight: 600;
+    gap: 6px;
+    transition: color 0.3s;
+    cursor: pointer;
+    width: 60px;
+}
+
+.nav-btn i { font-size: 1.6rem; transition: transform 0.2s; }
+
+.nav-btn.active { color: var(--text-primary); }
+.nav-btn.active i { transform: translateY(-2px); }
+
+/* Item central destacado (Oráculo) */
+.menu-orb {
+    background: linear-gradient(135deg, var(--c-day-2), var(--c-day-7));
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px; /* Efeito flutuante acima da barra */
+    box-shadow: 0 8px 20px rgba(69, 39, 160, 0.3);
+    font-size: 1.8rem;
+}
+
+/* ------------------------------------------------------------
+   8. FORMULÁRIOS & INPUTS
+   ------------------------------------------------------------ */
+.view-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.view-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.header-greeting-serif {
+    font-size: 2.2rem;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.welcome-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-label, .form-label-premium {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.form-input, .form-input-premium {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: border-color 0.3s;
+    background: #FFFFFF;
+    color: var(--text-primary);
+}
+
+.form-input:focus, .form-input-premium:focus {
+    border-color: var(--text-primary);
+}
+
+.btn-primary, .btn-primary-premium {
+    width: 100%;
+    padding: 20px;
+    background: var(--text-primary);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:active { transform: scale(0.98); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+.btn-back-light {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   9. ANIMAÇÕES & UTILITÁRIOS
+   ------------------------------------------------------------ */
+.animate-fade-in {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ripple { cursor: pointer; position: relative; overflow: hidden; }
+
+/* Listas internas (bullets) */
+.list-topics { list-style: none; margin-top: 10px; }
+.list-topics li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    align-items: flex-start;
+}
+.icon-check { 
+    color: var(--c-day-4); 
+    font-size: 1.2rem; 
+    flex-shrink: 0; 
+    margin-top: 2px; 
+}
+
+
+
+
+
+
+
+/* --- PADRONIZAÇÃO DE ESPAÇAMENTO (Substitui style="margin-top:30px") --- */
+.stack-v-sm { margin-top: 16px; }
+.stack-v-md { margin-top: 24px; }
+.stack-v-lg { margin-top: 40px; }
+
+/* --- ESCALA TIPOGRÁFICA (Substitui style="font-size:3rem") --- */
+.display-large { font-size: 3rem; line-height: 1.1; font-weight: 800; }
+.display-medium { font-size: 2rem; line-height: 1.2; font-weight: 700; }
+
+/* --- COMPONENTE HERO: UNIFICAÇÃO DE TEMAS --- */
+/* Garante que qualquer View use a mesma estrutura de cor */
+.hero-header.theme-critical {
+    background: linear-gradient(135deg, #D32F2F, #B71C1C);
+}
+
+.hero-header.theme-success {
+    background: var(--c-day-4);
+}
+
+/* --- FEEDBACK VISUAL SEMÂNTICO --- */
+.feedback-container {
+    padding: 24px;
+    border-radius: var(--radius-card);
+    text-align: center;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.feedback-container.error {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FEE2E2;
+}
+
+.feedback-container.success {
+    background-color: #F0FDF4;
+    color: #166534;
+    border: 1px solid #DCFCE7;
+}
+
+/* --- CHIPS DE LETRAS (Refatorado para consistência) --- */
+.letter-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.letter-separator {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-light);
+    opacity: 0.6;
+}
+
+
+/* ============================================================
+   REFATORAÇÃO VISUAL: DE "INFANTIL" PARA "PREMIUM"
+   ============================================================ */
+
+/* 1. Base do Card (Limpeza Visual) */
+.premium-banner {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border-subtle) !important; /* Borda fina e elegante */
+    border-left: 1px solid var(--border-subtle) !important; /* Remove a borda grossa */
+    border-radius: 20px !important; /* Arredondamento consistente */
+    padding: 20px 24px !important;
+    margin: 0 24px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important; /* Sombra difusa premium */
+    position: relative !important;
+    overflow: hidden !important;
+    transition: transform 0.2s ease !important;
+}
+
+.premium-banner:active {
+    transform: scale(0.98) !important;
+}
+
+/* 2. Tratamento dos Ícones (Container Circular) */
+/* Cria um "berço" para o ícone, organizando o grid visual */
+.banner-icon {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important; /* Impede esmagamento */
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.6rem !important;
+}
+
+/* Cores específicas para os fundos dos ícones (Tom Pastel Sofisticado) */
+.theme-love .banner-icon {
+    background: #FCE4EC !important; /* Rosa muito suave */
+    color: #D81B60 !important; /* Ícone com cor forte */
+}
+
+.theme-house .banner-icon {
+    background: #F3E5F5 !important; /* Roxo muito suave */
+    color: #8E24AA !important;
+}
+
+/* 3. Refino da Tipografia */
+.banner-content {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+.banner-title {
+    font-family: var(--font-serif) !important; /* Traz a fonte elegante para cá */
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+
+.banner-desc {
+    font-family: var(--font-sans) !important;
+    font-size: 0.85rem !important;
+    color: var(--text-secondary) !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+}
+
+/* 4. Seta Minimalista */
+.banner-arrow {
+    color: var(--border-subtle) !important;
+    font-size: 1.2rem !important;
+    opacity: 1 !important;
+}
+
+/* 5. Ajuste das Badges (Menos agressivas) */
+.badge-tag {
+    top: 16px !important;
+    right: 16px !important;
+    padding: 4px 10px !important;
+    border-radius: 8px !important;
+    font-size: 0.6rem !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    box-shadow: none !important; /* Remove sombra para limpar */
+}
+
+/* Cores das badges combinando com o ícone */
+.badge-new { 
+    background: #FCE4EC !important; 
+    color: #D81B60 !important; 
+}
+.badge-exclusive { 
+    background: #F3E5F5 !important; 
+    color: #8E24AA !important; 
+}
+
+/* ============================================================
+   REPARO DE COLISÃO - BADGES (OVERRIDE)
+   ============================================================ */
+
+/* 1. Definição da Âncora */
+.premium-banner {
+    position: relative !important;
+    /* Garante que o card tenha estrutura para receber elementos absolutos */
+}
+
+/* 2. Posicionamento da Badge (Canto Superior Direito Seguro) */
+.badge-tag {
+    position: absolute !important;
+    top: 10px !important;  /* Levantado para não tocar no texto */
+    right: 10px !important; /* Encostado na direita */
+    bottom: auto !important;
+    left: auto !important;
+    
+    /* Refino Visual */
+    padding: 4px 8px !important;
+    font-size: 0.55rem !important;
+    line-height: 1 !important;
+    border-radius: 6px !important;
+    z-index: 5 !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* 3. Proteção do Título (Padding de Segurança) */
+.banner-content h4.banner-title {
+    /* Adiciona respiro no topo para compensar a badge visualmente */
+    margin-top: 4px !important; 
+    
+    /* Cria uma barreira invisível à direita para o texto quebrar linha antes da badge */
+    padding-right: 45px !important; 
+    width: 100% !important;
+}
+
+/* 4. Ajuste da Seta (Chevron) */
+/* Garante que a seta fique centralizada verticalmente e não no topo junto com a badge */
+.banner-arrow {
+    position: relative !important;
+    right: auto !important;
+    margin-left: auto !important; /* Empurra para o extremo direito flex */
+    align-self: center !important;
+    top: 2px !important; /* Ajuste óptico fino */
+}
+
+/* ============================================================
+   HERO REFACTORED: O ORBE DE ENERGIA
+   ============================================================ */
+
+/* 1. Container do Hero (Alinhamento) */
+.hero-main-content {
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important; /* Mais espaço entre o orbe e o texto */
+}
+
+/* 2. Criação do Orbe (O Container do Número) */
+.hero-number-display {
+    /* Dimensões e Forma */
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    border-radius: 50% !important; /* Círculo Perfeito */
+    
+    /* Visual "Etéreo" (Vidro/Luz) */
+    background: rgba(255, 255, 255, 0.15) !important; /* Fundo translúcido */
+    border: 1px solid rgba(255, 255, 255, 0.3) !important; /* Borda sutil */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1) !important; /* Glow */
+    backdrop-filter: blur(4px) !important;
+    
+    /* Tipografia Centralizada */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+    font-family: var(--font-serif) !important;
+    font-size: 3.5rem !important; /* Reduzido levemente para caber no círculo */
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    padding-bottom: 4px !important; /* Ajuste óptico vertical */
+}
+
+/* 3. Ajuste do Texto para compensar o peso do Orbe */
+.hero-text-group {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.hero-message {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+}
+
+
+/* ============================================================
+   REFINAMENTO: TIMELINE & CICLOS
+   ============================================================ */
+
+/* 1. Ajuste de Precisão da Linha (Centralização Matemática) */
+.timeline-container {
+    position: relative !important;
+    padding: 10px 24px 40px !important; /* Mais respiro embaixo */
+}
+
+.timeline-line {
+    /* Cálculo: Padding-left (24px) + Metade do Ícone (26px) - Metade da Linha (1px) = ~49px */
+    left: 50px !important; 
+    width: 2px !important;
+    background-color: #E2E8F0 !important;
+    top: 30px !important; /* Começa alinhado ao centro do primeiro ícone */
+    bottom: 50px !important;
+    z-index: 0 !important;
+}
+
+/* 2. Melhoria nos Cards (Box Model & Contraste) */
+.timeline-step {
+    z-index: 1 !important;
+    background: #FFFFFF !important;
+    /* Sombra mais suave e difusa para elevar o card */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important; 
+    border: 1px solid transparent !important;
+    padding: 20px 16px !important;
+    gap: 20px !important; /* Afasta o texto do ícone para leitura */
+}
+
+/* 3. Estado Ativo (Foco & Luz) */
+.card-status-current {
+    border: 2px solid var(--c-day-4) !important; /* Borda mais assertiva */
+    background: #FFFFFF !important;
+    /* Sombra verde suave em vez de preta */
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.15) !important; 
+}
+
+/* 4. Tag "ATUAL" (Limpeza) */
+.tag-current {
+    top: -12px !important;
+    right: 20px !important;
+    background: var(--c-day-4) !important;
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    padding: 4px 12px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3) !important; /* Sombra colorida */
+    letter-spacing: 0.5px !important;
+}
+
+/* 5. Hierarquia Tipográfica (Dados em Primeiro Lugar) */
+.step-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+.label-tiny {
+    font-size: 0.7rem !important;
+    color: var(--text-light) !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    opacity: 0.8 !important;
+}
+
+.cycle-years {
+    font-size: 1.05rem !important; /* Aumentado para leitura fácil */
+    font-weight: 700 !important; /* Negrito para destaque */
+    color: var(--text-primary) !important;
+    line-height: 1.2 !important;
+}
+
+/* 6. Ícones (Contraste em Inativos) */
+.cycle-icon-box {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    border-radius: 16px !important; /* Um pouco mais quadrado para diferenciar de avatares */
+    font-size: 1.5rem !important;
+}
+
+/* Ajuste para cards inativos não parecerem desabilitados */
+.timeline-step:not(.active) .cycle-icon-box {
+    background-color: #F8FAFC !important;
+    color: #64748B !important; /* Cinza médio, não muito claro */
+    border: 1px solid #F1F5F9 !important;
+}
+
+.timeline-step:not(.active) .cycle-years {
+    color: #475569 !important; /* Garante leitura mesmo no inativo */
+}
+
+/* ============================================================
+   REFINAMENTO FINAL: CICLOS & TIMELINE
+   ============================================================ */
+
+/* 1. Ajuste de Precisão Geométrica (Linha Centralizada) */
+.timeline-container {
+    position: relative !important;
+    padding: 10px 24px 60px !important; /* Mais respiro no final da lista */
+}
+
+.timeline-line {
+    /* Centralização matemática: Padding (24px) + Metade do Ícone (26px) */
+    left: 50px !important; 
+    width: 2px !important;
+    background-color: #E2E8F0 !important;
+    top: 30px !important;
+    bottom: 50px !important;
+    z-index: 0 !important;
+}
+
+/* 2. Melhoria de Leitura e Respiro (Box Model) */
+.timeline-step {
+    z-index: 1 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important; 
+    border: 1px solid transparent !important;
+    /* Aumentado o gap para separar melhor o ícone do texto */
+    padding: 20px 20px !important; 
+    gap: 20px !important; 
+}
+
+/* 3. Reforço de Contraste (Acessibilidade) */
+/* Garante que o texto dos cards passados/futuros seja legível */
+.timeline-step:not(.active) .step-info .label-tiny {
+    color: #94A3B8 !important; /* Cinza médio para o rótulo */
+}
+
+.timeline-step:not(.active) .step-info .cycle-years {
+    color: #475569 !important; /* Cinza escuro para a data (informação principal) */
+}
+
+.timeline-step:not(.active) .cycle-icon-box {
+    background-color: #F8FAFC !important;
+    color: #64748B !important; /* Ícone visível, não lavado */
+}
+
+/* 4. Estado Ativo (Destaque Premium) */
+.card-status-current {
+    border: 2px solid var(--c-day-4) !important;
+    box-shadow: 0 12px 30px rgba(46, 125, 50, 0.12) !important; /* Sombra verde difusa */
+}
+
+.tag-current {
+    background: var(--c-day-4) !important;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25) !important; /* Glow verde */
+    letter-spacing: 0.5px !important;
+    padding: 4px 12px !important;
+    border-radius: 12px !important;
+    font-size: 0.65rem !important;
+    top: -12px !important;
+}
+
+/* 5. Ajuste Fino de Tipografia */
+.cycle-years {
+    font-size: 1.1rem !important; /* Um pouco maior para leitura rápida */
+    margin-top: 2px !important;
+    line-height: 1.2 !important;
+}
+
+/* Refino para Desafios dentro da estrutura Timeline */
+.card-title-primary {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-serif); /* Mantém a elegância do título original */
+}
+
+/* Diferenciação sutil para o Desafio da Vida Toda (Ícone Roxo) */
+.timeline-step:last-child .cycle-icon-box {
+    border-color: rgba(106, 27, 154, 0.1) !important;
+}
+
+/* ============================================================
+   REFINAMENTO: RESPONSIVIDADE & RESPIRO
+   ============================================================ */
+
+/* 1. Ajuste do Container Geral (Margens de Segurança) */
+.timeline-container {
+    /* Aumenta o respiro lateral para 24px e inferior para 80px */
+    padding: 10px 24px 80px 24px !important; 
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. Alinhamento da Navegação Superior (Tabs) */
+.tabs-nav-container {
+    /* Alinha o início das abas com o início dos cards */
+    padding-left: 24px !important; 
+    padding-right: 24px !important;
+}
+
+/* 3. Fluidez dos Cards (Prevenção de Quebras) */
+.timeline-step {
+    width: 100% !important;
+    box-sizing: border-box !important; /* Garante que o padding não estoure a largura */
+    margin-bottom: 0 !important; /* Remove margem externa para usar gap do container */
+    
+    /* Layout Flexível Seguro */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important; /* Espaço fixo entre ícone e texto */
+}
+
+/* 4. Proteção de Texto (Truncamento Inteligente) */
+.step-info {
+    flex: 1 !important; /* Ocupa todo o espaço disponível */
+    min-width: 0 !important; /* Permite que o texto quebre linha se necessário */
+    padding-right: 8px !important; /* Distância da seta */
+}
+
+.card-title-primary {
+    white-space: normal !important; /* Texto pode quebrar linha */
+    line-height: 1.2 !important;
+}
+
+/* 5. Segurança da Tag "ATUAL" */
+.tag-current {
+    /* Traz a tag um pouco mais para dentro para evitar corte em telas curvas */
+    right: 5px !important; 
+    top: 2px !important;
+    z-index: 10 !important;
+}
+
+/* 6. Espaçamento Vertical entre Cards */
+/* Se o container usa gap, reforça. Se não, aplica margem */
+.timeline-container {
+    gap: 20px !important; /* Aumenta o respiro vertical entre os desafios */
+}
+
+/* ============================================================
+   DESIGN SYSTEM: PORTAIS (MAGIA & EVOLUÇÃO)
+   ============================================================ */
+
+/* 1. Reset da Borda Verde Padrão */
+.special-portal-card.active {
+    border-color: transparent !important; /* Remove a borda verde */
+    /* Cria uma borda gradiente sutil */
+    background: 
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(135deg, #6200EA, #00B0FF) border-box !important;
+    border: 2px solid transparent !important;
+    box-shadow: 0 10px 30px rgba(98, 0, 234, 0.15) !important; /* Sombra Roxo/Azul */
+}
+
+/* 2. A Tag "VIVENDO" (Gradiente de Destaque) */
+.portal-tag {
+    /* Gradiente Místico em vez de cor sólida */
+    background: linear-gradient(135deg, #651FFF, #2979FF) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(101, 31, 255, 0.4) !important; /* Glow intenso */
+    border: none !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+}
+
+/* 3. Ícone do Portal (Brilho) */
+.special-portal-card.active .portal-icon {
+    background: #F3E5F5 !important; /* Fundo Lilás bem claro */
+    color: #6200EA !important; /* Ícone Roxo Elétrico */
+    border: 1px solid rgba(98, 0, 234, 0.1) !important;
+}
+
+/* Ícone Inativo (Futuro/Passado) */
+.special-portal-card:not(.active) .portal-icon {
+    color: #90A4AE !important;
+    background: #F1F5F9 !important;
+}
+
+/* 4. Tipografia Específica */
+.portal-label {
+    color: #7E57C2 !important; /* Roxo médio para o rótulo */
+    opacity: 1 !important;
+}
+
+.special-portal-card:not(.active) .portal-label {
+    color: #94A3B8 !important; /* Cinza para inativos */
+}
+
+/* Ajuste da descrição (Frase) para ser elegante */
+.portal-desc {
+    font-family: var(--font-serif) !important; /* Fonte serifada para dar tom de sabedoria */
+    color: #546E7A !important;
+    font-size: 0.95rem !important;
+    line-height: 1.4 !important;
+    margin-top: 6px !important;
+    font-style: italic !important;
+}
+
+/* ============================================================
+   CORREÇÃO FINAL: Z-INDEX E EMPILHAMENTO
+   ============================================================ */
+
+/* 1. Elevar a Navegação (Tabs) para o topo */
+.tabs-nav-container {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important; /* Garante que fique acima dos cards */
+    background: var(--bg-body) !important; /* Garante fundo sólido para não vazar o scroll */
+    padding-top: 10px !important;
+}
+
+/* 2. Controlar o Card Ativo */
+.timeline-step.active, .special-portal-card.active {
+    z-index: 10 !important; /* Alto, mas menor que o menu (100) */
+    position: relative !important;
+}
+
+/* 3. Ajuste de Margem do Primeiro Card */
+/* Empurra o primeiro card para baixo para não nascer colado no menu */
+.timeline-container {
+    padding-top: 20px !important; 
+}
+
+/* ============================================================
+   DESIGN SYSTEM: ABA FERRAMENTAS (O GRIMÓRIO)
+   ============================================================ */
+
+/* 1. O Grid Container */
+.grid-tools-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Colunas fixas */
+    gap: 16px; /* Espaço generoso entre os cards */
+}
+
+/* 2. O Card da Ferramenta (Base) */
+.tool-card {
+    background: #FFFFFF;
+    border-radius: 24px; /* Cantos bem arredondados e amigáveis */
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04); /* Sombra suave */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card:active {
+    transform: scale(0.97); /* Feedback tátil ao clicar */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+/* 3. A "Bolha" do Ícone (O Destaque) */
+.tool-icon-bubble {
+    width: 64px;
+    height: 64px;
+    border-radius: 50% !important; /* Círculo perfeito */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 2rem;
+    /* As cores serão definidas pelos temas abaixo */
+    transition: all 0.3s ease;
+}
+
+/* 4. O Título da Ferramenta */
+.tool-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* ============================================================
+   TEMAS DE COR (A MÁGICA)
+   ============================================================ */
+/* Cada tema define a cor do fundo da bolha, a cor do ícone e um "glow" */
+
+/* Tema Índigo (Horas) */
+.tool-card.tool-indigo .tool-icon-bubble {
+    background: #E8EAF6; color: #3F51B5;
+    box-shadow: 0 8px 20px rgba(63, 81, 181, 0.2);
+}
+
+/* Tema Esmeralda (Sorte) */
+.tool-card.tool-emerald .tool-icon-bubble {
+    background: #E0F2F1; color: #009688;
+    box-shadow: 0 8px 20px rgba(0, 150, 136, 0.2);
+}
+
+/* Tema Âmbar (Dias) */
+.tool-card.tool-amber .tool-icon-bubble {
+    background: #FFF8E1; color: #FFC107;
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.2);
+}
+
+/* Tema Rosa (Cores/Amor) */
+.tool-card.tool-rose .tool-icon-bubble {
+    background: #FCE4EC; color: #E91E63;
+    box-shadow: 0 8px 20px rgba(233, 30, 99, 0.2);
+}
+
+/* Tema Violeta (Cristais) */
+.tool-card.tool-violet .tool-icon-bubble {
+    background: #F3E5F5; color: #9C27B0;
+    box-shadow: 0 8px 20px rgba(156, 39, 176, 0.2);
+}
+
+/* Tema Ciano (Ervas) */
+.tool-card.tool-cyan .tool-icon-bubble {
+    background: #E0F7FA; color: #00BCD4;
+    box-shadow: 0 8px 20px rgba(0, 188, 212, 0.2);
+}
+/* ============================================================
+   FIX FINAL: ÍCONES DAS FERRAMENTAS
+   ============================================================ */
+
+/* Força o ícone a ter tamanho e cor visíveis */
+.tool-icon-bubble i {
+    font-size: 2.2rem !important; /* Ícone grande */
+    display: inline-block !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    /* A cor é herdada do pai (.tool-icon-bubble), que já configuramos nos temas */
+    color: inherit !important; 
+}
+
+/* Ajuste fino nas sombras para parecerem botões táteis */
+.tool-card {
+    border: 1px solid #F1F5F9 !important;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05) !important;
+}
+
+.tool-title {
+    font-family: var(--font-serif) !important; /* Fonte elegante */
+    letter-spacing: -0.02em !important;
+}
+
+/* ============================================================
+   AJUSTE HERO: ÍCONE NO LUGAR DO NÚMERO
+   ============================================================ */
+
+.hero-number-display i {
+    font-size: 2.8rem !important; /* Tamanho equilibrado dentro da bolha de 80px */
+    color: #FFFFFF !important;
+    filter: drop-shadow(0 2px 10px rgba(255,255,255,0.3)) !important; /* Glow extra */
+}
+
+/* ============================================================
+   TELA DE FORMULÁRIO (ONBOARDING PREMIUM)
+   ============================================================ */
+
+/* 1. Botão Voltar (Estilo Círculo) */
+.btn-back-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    position: absolute; /* Fixa no topo */
+    top: 24px;
+    left: 24px;
+    z-index: 10;
+}
+
+.btn-back-circle:active {
+    transform: scale(0.9);
+}
+
+/* 2. Badge Pulsante (Decoração do Título) */
+.icon-badge-pulse {
+    width: 60px;
+    height: 60px;
+    background: #F3E5F5; /* Lilás suave */
+    color: #8E24AA;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    animation: pulse-soft 2s infinite;
+}
+
+@keyframes pulse-soft {
+    0% { box-shadow: 0 0 0 0 rgba(142, 36, 170, 0.2); }
+    70% { box-shadow: 0 0 0 15px rgba(142, 36, 170, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(142, 36, 170, 0); }
+}
+
+/* 3. Inputs Premium com Ícone Interno */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    font-size: 1.3rem;
+    color: #94A3B8; /* Cinza ícone */
+    pointer-events: none; /* Deixa o clique passar para o input */
+    transition: color 0.3s;
+}
+
+/* Estado de Foco: Ícone muda de cor */
+.input-wrapper:focus-within .input-icon {
+    color: #6200EA; /* Roxo ativo */
+}
+
+.form-input-premium.with-icon {
+    padding-left: 48px !important; /* Espaço para o ícone */
+}
+
+/* 4. Refinamento do Botão Principal */
+.btn-primary-premium {
+    background: linear-gradient(135deg, #6200EA, #304FFE) !important; /* Gradiente Roxo/Azul */
+    font-size: 1.1rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    border-radius: 16px !important;
+}
+
+/* ============================================================
+   LOADING SCREEN: O RITUAL
+   ============================================================ */
+
+/* Container do Ícone */
+.loader-mystic-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* O Ícone Central (Estrela Mística) */
+.loader-icon {
+    font-size: 3rem;
+    color: #8E24AA; /* Roxo Místico */
+    z-index: 2;
+    animation: mystic-breathe 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(142, 36, 170, 0.4));
+}
+
+/* Anel Pulsante 1 */
+.loader-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(142, 36, 170, 0.1);
+    animation: ring-pulse 2s linear infinite;
+}
+
+/* Anel Pulsante 2 (Com atraso) */
+.loader-ring-2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(142, 36, 170, 0.3);
+    animation: ring-pulse 2s linear infinite;
+    animation-delay: 0.6s; /* Começa depois */
+    transform: scale(0.8);
+}
+
+/* Tipografia */
+.loading-title-premium {
+    font-family: var(--font-serif);
+    color: #4A148C;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.loading-desc-premium {
+    font-family: var(--font-sans);
+    color: #9E9E9E;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- KEYFRAMES (As Animações) --- */
+
+@keyframes mystic-breathe {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 25px rgba(142, 36, 170, 0.6)); }
+}
+
+@keyframes ring-pulse {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ============================================================
+   UX PRO: NAVEGAÇÃO STICKY UNIVERSAL (EFEITO VIDRO)
+   ============================================================ */
+
+/* Aplica a todas as barras de abas do sistema (.tabs-nav-container) */
+.tabs-nav-container {
+    /* O Segredo do "Grudar" */
+    position: sticky !important;
+    position: -webkit-sticky !important; /* Para Safari/iOS */
+    top: 0 !important;
+    z-index: 99 !important; /* Fica acima do conteúdo, abaixo de modais */
+
+    /* O Visual "Vidro Fosco" Premium */
+    background: rgba(255, 255, 255, 0.85) !important; /* Branco translúcido */
+    backdrop-filter: blur(12px) !important; /* Desfoque do que passa por trás */
+    -webkit-backdrop-filter: blur(12px) !important;
+    
+    /* Ajustes de Acabamento */
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important; /* Linha sutil de separação */
+    padding-top: 20px !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 20px !important; /* Empurra o conteúdo para não nascer colado */
+    
+    /* Transição suave se houver mudança de tamanho */
+    transition: all 0.3s ease !important;
+}
+
+/* Ajuste para telas que têm fundo colorido (ex: Resultado Amor) */
+/* Se a tela tiver fundo escuro/colorido, o menu se adapta */
+.theme-dark .tabs-nav-container {
+    background: rgba(30, 30, 30, 0.85) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+/* ============================================================
+   PADRÃO EDITORIAL PRO: LEITURA E CONFORTO (REFINED)
+   ============================================================ */
+
+/* 1. O HEADER (HIERARQUIA CLARA) */
+.hero-header {
+    padding: 40px 24px 50px !important; /* Mais altura para respirar */
+    text-align: center !important;
+    position: relative !important;
+    color: #FFFFFF !important; /* Garante contraste no fundo colorido */
+}
+
+/* Rótulo Superior (Ex: JORNADA, FERRAMENTA) */
+.hero-label {
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    opacity: 0.7 !important;
+    display: block !important;
+    margin-bottom: 16px !important;
+}
+
+/* O Grande Número ou Ícone Central */
+.hero-number, .hero-number-xl {
+    font-size: 4rem !important;
+    font-family: var(--font-serif) !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    margin-bottom: 12px !important;
+    display: block !important;
+}
+
+/* Título Principal (Ex: Momento 2, Arruda) */
+.hero-title {
+    font-family: var(--font-serif) !important;
+    font-size: 1.75rem !important; /* Grande, mas elegante */
+    line-height: 1.2 !important;
+    margin-bottom: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Subtítulo (Ex: Ervas Favoráveis) */
+.hero-subtitle {
+    font-family: var(--font-sans) !important;
+    font-size: 1rem !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+    max-width: 90% !important;
+    margin: 0 auto !important;
+}
+
+/* 2. O CORPO DE TEXTO (LEITURA IMERSIVA) */
+.reading-sheet {
+    background: #FFFFFF !important;
+    border-radius: 32px 32px 0 0 !important; /* Curva suave moderna */
+    margin-top: -30px !important; /* Efeito de slide sobre o header */
+    padding: 40px 24px 120px !important; /* 120px no final para não bater no menu */
+    position: relative !important;
+    z-index: 10 !important;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.05) !important;
+}
+
+/* Correção do "Muro de Texto" */
+.text-body {
+    font-family: 'Inter', sans-serif !important; /* Ou sua fonte sans padrão */
+    font-size: 1.05rem !important; /* ~16.8px (Tamanho ideal mobile) */
+    line-height: 1.65 !important; /* O SEGREDO DO CONFORTO */
+    color: #334155 !important; /* Slate 700 (Não é preto, é cinza chumbo) */
+    text-align: left !important;
+    margin-bottom: 32px !important;
+}
+
+/* Parágrafos dentro do corpo */
+.text-body p {
+    margin-bottom: 16px !important; /* Separação clara entre parágrafos */
+}
+
+/* Correção do Crime do Itálico (Transformando em Box de Destaque) */
+/* Se houver texto itálico longo, ele vira um box elegante */
+.text-body em, .text-body i {
+    display: block !important;
+    font-style: normal !important; /* Remove o itálico forçado */
+    background: #F8FAFC !important;
+    border-left: 3px solid var(--c-primary) !important;
+    padding: 16px 20px !important;
+    border-radius: 0 12px 12px 0 !important;
+    color: #475569 !important;
+    font-weight: 500 !important;
+    margin: 20px 0 !important;
+}
+
+/* 3. TÍTULOS DE SEÇÃO (HIERARQUIA) */
+.section-header {
+    display: flex !important;
+    align-items: center !important;
+    margin-bottom: 20px !important;
+    margin-top: 10px !important;
+}
+
+.icon-box {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    background: #F1F5F9 !important;
+    color: var(--c-primary) !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px !important;
+    font-size: 1.2rem !important;
+}
+
+.section-title {
+    font-family: var(--font-serif) !important;
+    font-size: 1.4rem !important; /* H2 claro */
+    color: #1E293B !important; /* Mais escuro que o texto corrido */
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+/* 4. LISTAS (CHECKLISTS) */
+.list-topics li {
+    margin-bottom: 14px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    line-height: 1.5 !important;
+    color: #334155 !important;
+}
+
+.icon-check {
+    color: #10B981 !important; /* Verde Sucesso */
+    margin-right: 12px !important;
+    margin-top: 3px !important; /* Alinha com a primeira linha do texto */
+    flex-shrink: 0 !important;
+}
+
+/* ============================================================
+   CORREÇÃO SEGURA: CABEÇALHO E ALINHAMENTO (FERRAMENTAS)
+   ============================================================ */
+
+/* 1. REMOVER O FUNDO CINZA DOS ITÁLICOS (Correção pedida) */
+.text-body em, 
+.text-body i,
+.didactic-box p i {
+    background: transparent !important; /* Remove o fundo */
+    border: none !important; /* Remove a borda lateral */
+    padding: 0 !important;
+    color: inherit !important; /* Usa a cor normal do texto */
+    display: inline !important; /* Volta a ser texto normal, não bloco */
+    font-weight: normal !important;
+}
+
+/* 2. FORÇAR AS CORES DOS CABEÇALHOS (Para não ficar branco) */
+/* Isso garante que o fundo colorido apareça e o texto fique branco */
+.hero-header.theme-blue   { background: linear-gradient(135deg, #2196F3, #1976D2) !important; }
+.hero-header.theme-orange { background: linear-gradient(135deg, #FF9800, #F57C00) !important; }
+.hero-header.theme-green  { background: linear-gradient(135deg, #4CAF50, #388E3C) !important; }
+.hero-header.theme-purple { background: linear-gradient(135deg, #9C27B0, #7B1FA2) !important; }
+.hero-header.theme-rose   { background: linear-gradient(135deg, #E91E63, #C2185B) !important; }
+.hero-header.theme-amber  { background: linear-gradient(135deg, #6D5200, #FFA000) !important; }
+
+/* Garante que textos dentro do cabeçalho colorido sejam brancos */
+.hero-header h1, 
+.hero-header .hero-subtitle, 
+.hero-header .hero-label, 
+.hero-header .hero-number,
+.hero-header .hero-number-tool {
+    color: #FFFFFF !important;
+}
+
+/* 3. ALINHAMENTO PERFEITO DOS ÍCONES (Checks e Listas) */
+/* Centraliza o ícone verticalmente em relação ao texto */
+.content-section ul li,
+.list-topics li {
+    display: flex !important;
+    align-items: flex-start !important; /* Alinha pelo topo para texto longo não quebrar */
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+/* Ajuste fino para o ícone não "subir" demais nem "descer" demais */
+.content-section ul li i,
+.list-topics li i,
+.list-topics li .icon-check {
+    margin-top: 4px !important; /* Pequeno ajuste para alinhar com a primeira linha de texto */
+    font-size: 1.2rem !important;
+    flex-shrink: 0 !important; /* Impede o ícone de amassar */
+}
+
+/* 4. ÍCONES DENTRO DE CAIXAS (Section Header) */
+.section-header {
+    display: flex !important;
+    align-items: center !important; /* Centraliza titulo e icone */
+    gap: 12px !important;
+}
+
+.section-header .icon-box {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important; /* Remove margens estranhas */
+}
+
+/* ============================================================
+   ESTILOS ESPECÍFICOS: HORAS IGUAIS
+   ============================================================ */
+
+/* 1. O GRID DE HORAS (Botões elegantes) */
+.grid-time-chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas em mobile */
+    gap: 12px;
+    padding: 0 4px; /* Pequeno respiro lateral */
+}
+
+.time-chip {
+    background: #FFFFFF;
+    border: 1px solid #F3E5F5;
+    border-radius: 16px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.time-chip:active {
+    background: #F3E5F5;
+    transform: scale(0.95);
+}
+
+.time-value {
+    font-family: var(--font-serif); /* Fonte elegante para os números */
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #4A148C; /* Roxo escuro */
+    margin-bottom: 4px;
+}
+
+.time-icon {
+    font-size: 0.8rem;
+    color: #CE93D8;
+    opacity: 0.6;
+}
+
+/* 2. CARDS DO DESAFIO 7 DIAS */
+.list-challenges {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.challenge-card {
+    background: #FFFFFF;
+    border: 1px solid #F3E5F5;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.challenge-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 6px; height: 100%;
+    background: var(--c-primary); /* Tarja roxa lateral */
+}
+
+.challenge-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.day-badge {
+    background: #F3E5F5;
+    color: #7B1FA2;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.challenge-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0;
+}
+
+.challenge-desc {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.challenge-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #9E9E9E;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ============================================================
+   FIX: HORAS IGUAIS (ABAS E CABEÇALHO)
+   ============================================================ */
+
+/* 1. ESPAÇAMENTO DA FRASE "MENSAGEM DO UNIVERSO" */
+/* Empurra a label para baixo para não colar no botão Voltar */
+.hero-header .hero-label {
+    margin-top: 16px !important; 
+    display: inline-block !important;
+    line-height: 1.5 !important;
+}
+
+/* ============================================================
+   AJUSTE CARROSSEL: MOVIMENTO FLUIDO
+   ============================================================ */
+.tabs-scroll {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 12px !important; /* Um pouco mais de espaço ajuda no visual */
+    padding: 5px 24px !important; /* Padding nas pontas para o item não colar na borda */
+    
+    /* O SEGREDO DO MOVIMENTO */
+    scroll-behavior: smooth !important; 
+    -webkit-overflow-scrolling: touch !important;
+    
+    /* Esconde barra de rolagem */
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+    display: none !important;
+}
+
+.tab-pill {
+    flex-shrink: 0 !important; /* Impede de encolher */
+    white-space: nowrap !important;
+    transition: all 0.3s ease !important; /* Anima a mudança de cor */
+}
+
+/* ============================================================
+   TEMA AMOR (SINASTRIA)
+   ============================================================ */
+
+/* Gradiente Apaixonado */
+.theme-love {
+    background: linear-gradient(135deg, #D32F2F 0%, #C2185B 100%) !important;
+}
+
+/* Cápsula de Nomes (No Cabeçalho) */
+.couple-capsule {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 8px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.couple-divider {
+    opacity: 0.6;
+    font-weight: 400;
+    font-size: 0.8rem;
+}
+
+/* ============================================================
+   FIX FINAL: CONTRASTE DO BANNER "AMOR"
+   ============================================================ */
+
+/* Força a cor branca em todos os textos e ícones dentro do banner de amor */
+.premium-banner.theme-love .banner-title,
+.premium-banner.theme-love .banner-desc,
+.premium-banner.theme-love .banner-arrow,
+.premium-banner.theme-love .banner-icon i {
+    color: #FFFFFF !important;
+}
+
+/* Garante que o fundo do ícone seja um branco translúcido para bom contraste */
+.premium-banner.theme-love .banner-icon {
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Ajusta a etiqueta "Novo" para ter alto contraste também */
+.premium-banner.theme-love .badge-new {
+    background: #FFFFFF !important;
+    color: #D32F2F !important; /* Texto vermelho sobre fundo branco */
+    font-weight: 700 !important;
+}
+
+/* ============================================================
+   MÓDULO CASA: ESPELHAMENTO DE DESIGN (FINAL)
+   Usa as mesmas classes e métricas do Dia Pessoal
+   ============================================================ */
+
+/* 1. WRAPPER GERAL E VISIBILIDADE */
+#flow-casa-wrapper {
+    --casa-primary: #7B1FA2; /* Roxo padrão do tema */
+    --casa-bg: #FFFFFF;
+    
+    background-color: var(--bg-body); /* Usa o cinza padrão do app */
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: block;
+    text-align: left;
+}
+
+#flow-casa-wrapper .step-section { display: none; opacity: 0; transition: opacity 0.3s ease; }
+#flow-casa-wrapper .step-section.active { display: block !important; opacity: 1 !important; animation: fadeIn 0.5s ease forwards; }
+
+/* 2. FORMULÁRIO DE ENTRADA (MANTÉM LIMPO) */
+#flow-casa-wrapper .step-input-container {
+    background: #FFFFFF;
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+#flow-casa-wrapper .casa-input-group-modern { position: relative; margin-bottom: 16px; }
+#flow-casa-wrapper .casa-input-group-modern input {
+    width: 100%; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 16px;
+    padding: 18px 16px 18px 52px; font-size: 1.1rem; color: #334155; outline: none;
+}
+#flow-casa-wrapper .casa-input-group-modern input:focus { border-color: var(--casa-primary); background: #FFFFFF; }
+#flow-casa-wrapper .casa-input-group-modern .input-icon {
+    position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: #94A3B8; font-size: 20px;
+}
+#flow-casa-wrapper .btn-ler-energia-modern {
+    width: 100%; padding: 18px; border-radius: 16px;
+    background: linear-gradient(135deg, #7E57C2 0%, #512DA8 100%);
+    color: #FFFFFF; font-size: 1.1rem; font-weight: 700; border: none;
+    display: flex; align-items: center; justify-content: center; margin-top: 30px;
+    box-shadow: 0 8px 25px rgba(126, 87, 194, 0.3);
+}
+
+/* 3. AJUSTES DE RESULTADO (ESPELHANDO VIEW DETAIL) */
+/* Aqui forçamos as classes genéricas a se comportarem dentro do wrapper se necessário,
+   mas como estamos usando as classes padrão (.hero-header, .reading-sheet), 
+   o CSS global já deve cuidar de 90% do visual. */
+
+/* Garante que o fundo roxo do header da casa seja vibrante */
+#flow-casa-wrapper .hero-header.theme-purple {
+    background: linear-gradient(135deg, #9C27B0, #7B1FA2) !important;
+}
+
+/* Ajuste fino para os Cards de Decisão ficarem alinhados com o design system */
+#flow-casa-wrapper .goal-cards-container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;
+}
+#flow-casa-wrapper .goal-card-modern {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 20px 15px;
+    text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#flow-casa-wrapper .goal-card-modern:active { transform: scale(0.96); border-color: var(--casa-primary); background: #F3E5F5; }
+
+/* 4. OVERLAY DE HARMONIZAÇÃO */
+#harmony-layer {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #FFFFFF; z-index: 9999;
+    transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow-y: auto;
+}
+#harmony-layer.active { transform: translateX(0); }
+
+#harmony-layer .btn-close-modal {
+    position: absolute; top: 24px; right: 24px; z-index: 10001;
+    background: #FFBCBC; border: none; width: 33px; height: 33px;
+    border-radius: 50%; font-size: 1.2rem; color: #334155;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+/* 5. CARD DASHBOARD */
+.premium-banner.theme-house {
+    background: linear-gradient(135deg, #6A5ACD 0%, #483D8B 100%) !important;
+    color: #FFFFFF !important; border: none !important;
+    box-shadow: 0 8px 24px rgba(72, 61, 139, 0.3); position: relative; overflow: hidden; margin-bottom: 16px;
+}
+.premium-banner.theme-house * { color: #FFFFFF !important; }
+.premium-banner.theme-house .banner-icon { background: rgba(255, 255, 255, 0.2) !important; }
+.premium-banner.theme-house .badge-tag { background: rgba(255, 255, 255, 0.25) !important; }
+
+/* ============================================================
+   REFINAMENTO EDITORIAL: RITMO E RESPIRO (CASA)
+   Transforma texto corrido em blocos visuais distintos.
+   ============================================================ */
+
+/* 1. Container do Texto: Aumenta o espaço entre linhas */
+#flow-casa-wrapper #read-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Controlaremos o gap nos filhos */
+}
+
+/* 2. Parágrafos: Leitura confortável */
+#flow-casa-wrapper #read-content p {
+    margin-bottom: 20px; /* Mais espaço entre parágrafos */
+    font-size: 1.05rem;
+    line-height: 1.75; /* Altura de linha premium */
+    color: #334155;
+}
+
+/* 3. Subtítulos (H3, H4 ou Strong): O Segredo do Ritmo */
+/* Força qualquer título dentro do texto a parecer uma nova seção */
+#flow-casa-wrapper #read-content h3, 
+#flow-casa-wrapper #read-content h4, 
+#flow-casa-wrapper #read-content strong {
+    display: block; /* Garante que quebre a linha */
+    width: 100%;
+    
+    /* Tipografia de Título (Igual ao App) */
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1E293B;
+    
+    /* O RESPIRO (Aqui está a mágica) */
+    margin-top: 45px; /* Empurra o texto de cima para longe */
+    margin-bottom: 15px; /* Espaço para o texto de baixo */
+    
+    /* Decoração sutil para marcar o início (Opcional, mas elegante) */
+    border-left: 4px solid var(--casa-primary);
+    padding-left: 16px;
+    line-height: 1.2;
+}
+
+/* Exceção: Se o título for a primeira coisa, não precisa de margem enorme no topo */
+#flow-casa-wrapper #read-content > *:first-child {
+    margin-top: 0 !important;
+}
+
+/* 4. Ajuste para Listas (se houver no texto) */
+#flow-casa-wrapper #read-content ul {
+    margin-bottom: 25px;
+    padding-left: 20px;
+}
+#flow-casa-wrapper #read-content li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   AJUSTES FINAIS: HARMONIZAÇÃO (LISTA & RESULTADO)
+   ============================================================ */
+
+/* 1. LISTA DE OPÇÕES (Estilo Clean - Image 30705d) */
+.energy-option-card {
+    background: #FFFFFF;
+    border: 1px solid #F1F5F9;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.energy-option-card:active {
+    background: #F8FAFC;
+    transform: scale(0.98);
+}
+
+.energy-option-card strong {
+    font-size: 1.05rem;
+    color: #1E293B;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.energy-option-card span {
+    font-size: 0.85rem;
+    color: #64748B;
+}
+
+/* 2. BOX DE RESULTADO VERDE (Estilo Image 306d9a) */
+#harm-final-result {
+    background: #F0FDF4 !important; /* Verde bem clarinho */
+    border: 1px solid #DCFCE7 !important;
+    border-radius: 24px !important;
+    padding: 24px !important;
+    margin-top: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px -10px rgba(22, 163, 74, 0.15);
+}
+
+/* Os dois cards brancos dentro do resultado */
+.correction-cards-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.result-card-white {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px 10px;
+    flex: 1; /* Ocupam o mesmo espaço */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+}
+
+.result-card-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.result-card-value {
+    font-size: 1.8rem; /* Número grande */
+    font-weight: 800;
+    color: #16A34A; /* Verde Sucesso */
+    line-height: 1.1;
+    font-family: 'Lato', sans-serif;
+}
+
+.result-separator-ou {
+    font-weight: 700;
+    color: #86EFAC; /* Verde claro texto */
+    font-size: 0.9rem;
+}
+
+/* 3. IMAGENS DE EXEMPLO (Final) */
+.example-block {
+    margin-top: 40px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+}
+
+.example-img-wrapper {
+    width: 100%;
+    background: #F8FAFC;
+    padding: 0; /* Imagem encosta nas bordas se quiser */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.example-img-wrapper img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.example-caption {
+    padding: 15px;
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.5;
+    border-top: 1px solid #F1F5F9;
+}
+
+/* ============================================================
+   AJUSTES FINAIS: TEXTOS DE ORIENTAÇÃO
+   ============================================================ */
+
+/* Subtítulo da seção de prática */
+.harm-subtitle {
+    color: #64748B;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+/* Ajuste do bloco de exemplo (Cards com Imagem) */
+.example-block {
+    margin-top: 0; /* Remove margem topo pois agora tem gap no container */
+    background: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.example-caption {
+    padding: 20px;
+    border-top: 1px solid #F1F5F9;
+}
+
+/* Título "Opção 1" dentro do card */
+.example-caption strong {
+    display: block;
+    color: #1E293B;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif; /* Toque premium */
+}
+
+/* O texto explicativo dentro do card */
+.example-caption p {
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.6; /* Melhor leitura */
+    margin: 0;
+}
+
+/* Destaque para a Letra/Número no texto */
+.highlight-value {
+    color: #16A34A; /* Verde Sucesso */
+    font-weight: 800;
+}
+
+/* ============================================================
+   ANIMATION: SETA PULSANTE & TITULO
+   ============================================================ */
+
+/* Animação da seta movendo para a direita */
+@keyframes arrow-bounce-right {
+    0%, 100% { transform: translateX(0); opacity: 0.6; }
+    50% { transform: translateX(6px); opacity: 1; }
+}
+
+.arrow-call-to-action {
+    color: #6A1B9A; /* Cor roxa do tema */
+    font-size: 1.4rem !important; 
+    min-width: 30px; /* Garante que o texto nunca esmague a seta */
+    flex-shrink: 0; /* Impede a seta de encolher */
+    animation: arrow-bounce-right 1.5s infinite ease-in-out; /* O movimento contínuo */
+    margin-left: 10px;
+}
+
+/* Novo estilo do Título de instrução */
+.section-instruction-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94A3B8;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.section-instruction-title::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: #CBD5E1;
+    border-radius: 50%;
+}
+
+/* Container do Cabeçalho da Lista */
+.harm-header-wrapper {
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+/* Título Principal */
+.harm-title-text {
+    font-family: 'Playfair Display', serif; /* Fonte elegante do app */
+    font-size: 1.25rem;
+    color: #1E293B;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+/* Subtítulo de Orientação */
+.harm-subtitle-text {
+    font-size: 0.85rem;
+    color: #64748B;
+    font-weight: 400;
+}
+
+/* ============================================================
+   AJUSTE VISUAL: CABEÇALHO DA HARMONIZAÇÃO
+   ============================================================ */
+
+.harm-header-wrapper {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinha tudo à esquerda */
+    gap: 8px;
+}
+
+/* 1. Título Principal (Sóbrio e Elegante) */
+.harm-main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #1E293B; /* Cinza escuro */
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* 2. Instrução Visual (Estilo Badge/Botão Falso) */
+.harm-instruction-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* Espaço entre ícone e texto */
+    
+    background-color: #F3E8FF; /* Fundo Roxo bem clarinho */
+    color: #7B1FA2; /* Texto Roxo vibrante */
+    
+    padding: 6px 12px;
+    border-radius: 20px; /* Borda redonda (Pílula) */
+    
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   HEADER DO DASHBOARD (ESTILO PREMIUM)
+   ============================================================ */
+
+/* Ajuste do container principal para dar mais respiro */
+.hero-unified {
+    padding: 24px 24px 30px 24px !important; /* Mais espaço interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 15px; /* Espaço entre o bloco de saudação e o bloco da mensagem */
+}
+
+/* Container do Topo (Saudação + Data) */
+.hero-header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px; /* Distância sutil entre "Bom dia" e a Data */
+    margin-bottom: 8px; /* Respiro extra antes do card da mensagem */
+}
+
+/* 1. Saudação (BOM DIA, ANA) */
+.hero-greeting-text {
+    font-family: 'Lato', sans-serif; /* Fonte limpa e moderna */
+    font-size: 1.15rem; /* Tamanho legível */
+    font-weight: 800;   /* Bem negrito */
+    color: #FFFFFF;
+    text-transform: uppercase; /* CAIXA ALTA igual na imagem */
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Leve sombra para leitura */
+}
+
+/* 2. Data (01/02 • DOMINGO) */
+.hero-date-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; /* Menor que o título */
+    font-weight: 600;   /* Peso médio */
+    color: rgba(255, 255, 255, 0.75); /* Branco com transparência (Elegância) */
+    text-transform: uppercase;
+    letter-spacing: 1px; /* Espaçamento chique entre letras */
+}
+
+/* ============================================================
+   AJUSTE VISUAL: BORDA SUAVE NA ORIENTAÇÃO DO DIA
+   ============================================================ */
+
+/* Aplica a borda no container que envolve o ícone e o texto */
+.hero-main-content {
+    /* A borda suave: fina, branca e com transparência */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    
+    /* Cantos arredondados para combinar com o resto do app */
+    border-radius: 16px;
+    
+    /* Espaçamento interno para o conteúdo "respirar" dentro da borda */
+    padding: 12px 16px;
+    
+    /* Ajuste para garantir que o layout flex continue funcionando bem */
+    display: flex;
+    align-items: center;
+    /* gap: 12px;  <-- Se já existir um gap no seu CSS original para essa classe, pode manter ou ajustar aqui */
+    
+    /* (Opcional) Um fundo muito sutil para destacar ainda mais */
+    /* background-color: rgba(255, 255, 255, 0.05); */
+}
+
+/* Ajuste fino para o ícone da seta não ficar muito espremido */
+.hero-action-icon {
+    margin-left: auto;
+    padding-left: 12px;
+}
+
+/* ============================================================
+   AJUSTE DE LEITURA: JORNADA (Ciclos, Desafios, Momentos)
+   ============================================================ */
+
+/* Aumenta o espaço entre o Título (ex: O Caminho desta Fase) e o Texto */
+.content-section .section-title {
+    margin-bottom: 16px !important; /* O "respiro" que você pediu */
+    line-height: 1.3; /* Melhora a altura da linha do título */
+    display: block;
+}
+
+/* Garante que o texto abaixo não fique grudado */
+.content-section .text-body {
+    margin-top: 0;
+    line-height: 1.6; /* Leitura confortável */
+    color: #475569; /* Cinza escuro suave para leitura */
+}
+
+/* Se houver parágrafos dentro do texto, dá espaço entre eles também */
+.text-body p {
+    margin-bottom: 16px;
+}
+
+
+/* ============================================================
+   UPGRADE: ESCASSEZ PREMIUM (TIME CAPSULE)
+   Visual: Vidro, Gradiente de Texto e Profundidade
+   ============================================================ */
+
+.scarcity-card {
+    margin-top: 40px;
+    padding: 24px;
+    /* Fundo Sutilmente Gradiente e "Vidrado" */
+    background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%);
+    border: 1px solid #FFFFFF; /* Borda branca fina para dar brilho */
+    border-left: none; /* Removemos a borda grossa lateral antiga */
+    
+    /* Sombra de Profundidade Premium (Levitação) */
+    box-shadow: 
+        0 10px 30px -10px rgba(99, 102, 241, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.8);
+        
+    border-radius: 24px; /* Mais arredondado */
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de Brilho Místico no Fundo (Opcional, mas dá o toque mágico) */
+.scarcity-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* O Ícone (Orbe Flutuante) */
+.scarcity-icon-box {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    /* Gradiente Indigo Suave */
+    background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%);
+    color: #4338CA;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    
+    /* Glow no ícone */
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    z-index: 1;
+}
+
+/* O Texto */
+.scarcity-content {
+    z-index: 1;
+    flex: 1;
+}
+
+.scarcity-content p {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* O Número (O Grande Destaque) */
+.scarcity-content strong {
+    font-family: var(--font-serif); /* Fonte elegante */
+    font-size: 1.4rem; /* Maior que o texto */
+    font-weight: 700;
+    display: inline-block;
+    
+    /* Gradiente no Texto (Efeito Ouro/Indigo) */
+    background: linear-gradient(90deg, #4338CA 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Pequeno ajuste para não cortar o texto do gradiente */
+    padding-right: 4px; 
+}
+
+
+/* ============================================================
+   CORREÇÃO DEFINITIVA V2: CARDS CENTRALIZADOS E ALINHADOS
+   ============================================================ */
+
+.premium-banner {
+    /* 1. Estrutura Flex (Mantém ícone, texto e seta alinhados) */
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    
+    /* 2. Trava o tamanho para não estourar */
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important; /* Segurança extra */
+    
+    /* 3. CENTRALIZAÇÃO (O Ajuste Chave) */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 15px !important; /* Espaço em baixo */
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    
+    /* 4. Espaçamento Interno */
+    padding: 20px 24px !important;
+    
+    /* 5. Visual */
+    border-radius: 24px !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Garante que o ícone do coração/casa fique fixo */
+.premium-banner .banner-icon {
+    flex-shrink: 0 !important;
+    margin-right: 16px !important;
+    /* Garante que o ícone não tenha margem esquerda empurrando tudo */
+    margin-left: 0 !important; 
+}
+
+/* O texto ocupa o espaço do meio */
+.premium-banner .banner-content {
+    flex: 1 !important;
+    min-width: 0 !important;
+    padding-right: 12px !important;
+    text-align: left !important; /* Garante texto alinhado à esquerda */
+}
+
+/* A Seta travada na direita */
+.premium-banner .banner-arrow {
+    position: static !important; 
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    font-size: 1.5rem !important;
+    opacity: 0.9 !important;
+}
+
+/* ============================================================
+   CORREÇÃO: CONSELHO DAS HORAS (SEM ITÁLICO)
+   ============================================================ */
+
+/* Força o container e todos os filhos a usarem estilo normal */
+.didactic-box,
+.didactic-box h4,
+.didactic-box p {
+    font-style: normal !important; /* Remove o itálico */
+    font-family: 'Lato', sans-serif !important; /* Volta para a fonte padrão do app */
+    letter-spacing: normal !important;
+}
+
+/* Garante que o título do conselho fique com peso correto */
+.didactic-box h4 {
+    font-weight: 700 !important;
+    text-transform: none !important; /* Garante que não fique tudo maiúsculo se não quiser */
+}
+
+/* Garante que o texto do conselho tenha boa leitura */
+.didactic-box p {
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: #334155 !important; /* Cinza escuro padrão para texto */
+}
+
+/* ============================================================
+   RESPONSIVIDADE DESKTOP (APP CONTAINERIZATION)
+   Transforma o layout esticado em um App Centralizado Elegante
+   Aplica-se apenas em telas maiores que 1024px
+   ============================================================ */
+
+@media (min-width: 1024px) {
+
+    /* 1. PALCO (BACKGROUND)
+       Cria um fundo neutro fora da área do app para dar foco */
+    body {
+        background-color: #E2E8F0; /* Cinza elegante externo */
+        background-image: radial-gradient(#CBD5E1 1px, transparent 1px); /* Textura sutil */
+        background-size: 24px 24px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        overflow-y: scroll; /* Barra de rolagem sempre visível para evitar pulos */
+    }
+
+    /* 2. O CONTAINER DO APP (A "CAIXA")
+       Centraliza e limita a largura para simular um celular premium */
+    .view-container,
+    .dashboard-wrapper,
+    #flow-casa-wrapper {
+        max-width: 480px !important; /* Largura ideal de leitura */
+        width: 100% !important;
+        margin: 0 auto !important; /* Centraliza horizontalmente */
+        background-color: var(--bg-body) !important;
+        min-height: 100vh !important;
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.1) !important; /* Sombra suave para destacar */
+        position: relative !important;
+        border-left: 1px solid rgba(255,255,255,0.5);
+        border-right: 1px solid rgba(255,255,255,0.5);
+    }
+
+    /* 3. CORREÇÃO DE ELEMENTOS FIXOS (MENU INFERIOR)
+       Garante que o menu não estique até as bordas do monitor */
+    .app-bottom-nav {
+        max-width: 480px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important; /* Centraliza baseado na tela */
+        border-radius: 24px 24px 0 0 !important; /* Arredonda o topo */
+        padding-bottom: 20px !important;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.05) !important;
+    }
+
+    /* 4. CORREÇÃO DO MENU SUPERIOR (TABS STICKY)
+       Trava a largura das abas dentro do container */
+    .tabs-nav-container {
+        max-width: 480px !important;
+        margin: 0 auto !important;
+        left: auto !important;
+        width: 100% !important;
+    }
+
+    /* 5. CORREÇÃO DE MODAIS E OVERLAYS (HARMONIZAÇÃO)
+       Impede que a tela branca de overlay cubra o monitor inteiro */
+    #harmony-layer {
+        max-width: 480px !important;
+        left: 50% !important;
+        /* Ajuste fino da animação para funcionar no centro */
+        /* Estado inicial (escondido à direita) */
+        transform: translateX(-50%) translateX(120%) !important; 
+    }
+
+    #harmony-layer.active {
+        /* Estado ativo (centralizado) */
+        transform: translateX(-50%) translateX(0) !important;
+    }
+
+    /* 6. REFINAMENTOS VISUAIS PARA DESKTOP */
+    
+    /* Scrollbar personalizada e elegante para Webkit (Chrome/Safari) */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #F1F5F9; 
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #CBD5E1; 
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #94A3B8; 
+    }
+
+    /* Ajuste de cursor */
+    .ripple, .btn-primary, .card-premium, .premium-banner {
+        cursor: pointer !important;
+    }
+}
+
+/* ============================================================
+   ESCASSEZ PREMIUM: O ANEL DO TEMPO (Adicionar ao final do CSS)
+   ============================================================ */
+
+/* Necessário para posicionar o SVG e o Ícone um sobre o outro */
+.scarcity-icon-box.relative-box {
+    position: relative;
+    /* Removemos a borda e sombra antigas para o SVG brilhar */
+    border: none !important; 
+    box-shadow: none !important;
+    background: transparent !important; /* Fundo transparente para ver o SVG */
+    width: 60px; /* Tamanho fixo para o SVG encaixar */
+    height: 60px;
+}
+
+/* O SVG que contém o anel */
+.timer-ring-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 60px;
+    z-index: 0; /* Fica atrás do ícone */
+    transform: rotate(-90deg); /* Começa do topo (meio-dia) */
+}
+
+/* O Ícone em si (deve ficar na frente) */
+.icon-relative {
+    position: relative;
+    z-index: 2;
+    /* Um leve brilho no próprio ícone para combinar com o anel */
+    filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.5));
+}
+
+/* A MÁGICA DA ANIMAÇÃO DO ANEL */
+.ring-active {
+    /* O segredo: tracejado do tamanho da circunferência (2 * pi * r28 ≈ 176) */
+    stroke-dasharray: 176; 
+    /* Começa "escondido" */
+    stroke-dashoffset: 176; 
+    /* Animação lenta e contínua */
+    animation: mysticOrbit 60s linear infinite; 
+}
+
+/* A animação que faz o círculo se completar lentamente */
+@keyframes mysticOrbit {
+    from {
+        stroke-dashoffset: 1500; /* Começa vazio */
+    }
+    to {
+        stroke-dashoffset: 0; /* Termina cheio (e recomeça) */
+    }
+}
+
+/* Ajuste fino no card para acomodar o novo ícone um pouco maior */
+.scarcity-card {
+    padding: 20px 24px !important;
+    gap: 24px !important;
+}
+
+/* ============================================================
+   AJUSTES: TELA DE PERFIL & SUPORTE (CLEAN UI)
+   ============================================================ */
+
+/* 1. Ícone do Usuário (Avatar) */
+.profile-avatar-container {
+    width: 88px;
+    height: 88px;
+    margin: 10px auto 16px; /* Centraliza e dá espaço pro nome */
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 2.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+}
+
+/* ============================================================
+   AJUSTE: CONTATO VISUAL (SEM AÇÕES)
+   ============================================================ */
+
+/* Container de Informação (Estático e Elegante) */
+.contact-text-row {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centraliza o conteúdo */
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px;
+    background: #F8FAFC; /* Fundo cinza muito suave */
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    
+    /* Comportamento de Texto */
+    cursor: text; /* Cursor de texto para indicar que pode selecionar */
+    user-select: text; /* Permite seleção fácil */
+    transition: background-color 0.2s;
+}
+
+/* Pequeno efeito ao passar o mouse para dar vida, mas sem parecer clique */
+.contact-text-row:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+}
+
+.contact-icon {
+    font-size: 1.4rem;
+    color: #7B1FA2; /* Roxo */
+    flex-shrink: 0;
+}
+
+.contact-email-text {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #334155;
+    word-break: break-all; /* Garante que não quebre layout em telas muito pequenas */
+}
+
+/* Estilo do Texto do E-mail */
+.contact-email-text {
+    font-family: var(--font-sans);
+    font-size: 0.80rem;
+    font-weight: 600;
+    color: #334155; /* Cinza escuro elegante */
+}
+
+/* Estilo do Ícone do E-mail */
+.contact-icon {
+    font-size: 1.4rem;
+    color: #7B1FA2; /* Roxo da marca */
+}
+
+/* Ajuste de margem no box de ajuda para não colar no e-mail */
+.help-box-content {
+    margin-bottom: 0 !important; /* Remove margem inferior do texto para o container cuidar */
+}
+/* ============================================================
+   TRANSIÇÃO SUAVE (EFEITO BUTTERY SMOOTH)
+   ============================================================ */
+
+/* O segredo é o cubic-bezier: ele imita a física real (rápido no início, freia suave no final) */
+.animate-fade-in {
+    animation: premiumAppEntry 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0; /* Garante que começa invisível para não piscar */
+    will-change: transform, opacity; /* Avisa o navegador para preparar a GPU */
+}
+
+@keyframes premiumAppEntry {
+    0% {
+        opacity: 0;
+        /* A tela nasce um pouco mais para baixo e levemente menor */
+        transform: translateY(15px) scale(0.98); 
+    }
+    100% {
+        opacity: 1;
+        /* Encaixa perfeitamente na posição final */
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================================
+   TRANSIÇÕES CINEMATOGRÁFICAS (VIEW TRANSITIONS API)
+   Suaviza tanto a ENTRADA quanto a SAÍDA
+   ============================================================ */
+
+/* A tela antiga (SAÍDA) */
+::view-transition-old(root) {
+    animation: fadeOutScale 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* A tela nova (ENTRADA) */
+::view-transition-new(root) {
+    animation: fadeInSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    mix-blend-mode: normal; /* Garante cores sólidas */
+}
+
+/* Animação de Saída: Desaparece e diminui um pouquinho */
+@keyframes fadeOutScale {
+    from { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+    to { 
+        opacity: 0; 
+        transform: scale(0.95); /* Dá profundidade */
+    }
+}
+
+/* Animação de Entrada: Aparece e sobe */
+@keyframes fadeInSlideUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Garante que a transição não quebre o layout durante o movimento */
+::view-transition-group(root) {
+    animation-duration: 0.4s;
+}
